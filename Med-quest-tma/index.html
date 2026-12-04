@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MedQuest: Клинический симулятор</title>
+    <script src="https://telegram.org"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Верхняя панель -->
+        <header class="stats">
+            <div>🧠 Опыт: <span id="xp">0</span></div>
+            <div>⏳ Время: <span id="time">5</span></div>
+        </header>
+
+        <!-- Карточка пациента -->
+        <section class="patient-card">
+            <h2 id="patient-name">Пациент #1</h2>
+            <p id="patient-complaint" class="complaint"></p>
+            
+            <!-- Механика кликера: первичный осмотр -->
+            <div class="clicker-zone">
+                <button id="examine-btn" class="btn-primary">🩺 Провести осмотр (<span id="clicks">0</span>/5)</button>
+            </div>
+        </section>
+
+        <!-- Собранный анамнез -->
+        <section class="med-card">
+            <h3>📋 Записи в медкарте:</h3>
+            <ul id="anamnesis-log"></ul>
+        </section>
+
+        <!-- Интерактивная зона (Вопросы -> Диагноз) -->
+        <section id="action-zone" class="actions hidden">
+            <h3 id="stage-title">Этап 1: Сбор анамнеза</h3>
+            <div id="buttons-container"></div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
